@@ -1,0 +1,12 @@
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:3456",
+    "ANTHROPIC_AUTH_TOKEN": "ccr-test-token",
+    "NO_PROXY": "127.0.0.1",
+    "DISABLE_TELEMETRY": "true",
+    "DISABLE_COST_WARNINGS": "true",
+    "API_TIMEOUT_MS": "600000",
+    "CLAUDE_CODE_GIT_BASH_PATH": "C:\\Progra~1\\Git\\bin\\bash.exe"
+  },
+  "model": "opus[1m]"
+}

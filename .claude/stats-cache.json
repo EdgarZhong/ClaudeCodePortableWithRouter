@@ -1,0 +1,58 @@
+{
+  "version": 2,
+  "lastComputedDate": "2026-02-18",
+  "dailyActivity": [
+    {
+      "date": "2026-02-14",
+      "messageCount": 166,
+      "sessionCount": 4,
+      "toolCallCount": 38
+    }
+  ],
+  "dailyModelTokens": [
+    {
+      "date": "2026-02-14",
+      "tokensByModel": {
+        "claude-opus-4-6": 423020,
+        "claude-sonnet-4-5-20250929": 16439
+      }
+    }
+  ],
+  "modelUsage": {
+    "claude-opus-4-6": {
+      "inputTokens": 419703,
+      "outputTokens": 3317,
+      "cacheReadInputTokens": 182912,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0,
+      "contextWindow": 0,
+      "maxOutputTokens": 0
+    },
+    "claude-sonnet-4-5-20250929": {
+      "inputTokens": 16372,
+      "outputTokens": 67,
+      "cacheReadInputTokens": 14080,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0,
+      "contextWindow": 0,
+      "maxOutputTokens": 0
+    }
+  },
+  "totalSessions": 4,
+  "totalMessages": 166,
+  "longestSession": {
+    "sessionId": "011988f9-6abc-4fc7-8505-e8a27c2eb77b",
+    "duration": 4223420,
+    "messageCount": 96,
+    "timestamp": "2026-02-14T14:58:53.210Z"
+  },
+  "firstSessionDate": "2026-02-14T03:18:09.648Z",
+  "hourCounts": {
+    "11": 2,
+    "13": 1,
+    "22": 1
+  },
+  "totalSpeculationTimeSavedMs": 0
+}

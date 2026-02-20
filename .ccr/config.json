@@ -1,0 +1,57 @@
+{
+  // CCR 监听地址，绿色版默认仅本机访问
+  "HOST": "127.0.0.1",
+  // CCR 监听端口
+  "PORT": 3456,
+  // 是否开启日志
+  "LOG": true,
+  // 日志等级
+  "LOG_LEVEL": "info",
+  // API 超时时间（毫秒）
+  "API_TIMEOUT_MS": 100000,
+  // 供应商列表，每个供应商定义接口与模型
+  "Providers": [
+    {
+      "name": "dashscope",
+      // 使用兼容模式端点以支持 OpenAI 格式 (CCR 要求)
+      // 即使是多模态模型 qwen3.5-plus 也应通过此端点调用
+      "api_base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+      "api_key": "$DASHSCOPE_API_KEY",
+      "models": ["qwen3.5-plus", "qwen-plus", "qwen-max", "qwen-vl-plus", "qwen2.5-coder-32b-instruct"],
+      "transformer": {
+        "use": [
+          ["reasoning", { 
+            "extra_body": { 
+              "enable_thinking": true
+            } 
+          }]
+        ]
+      }
+    },
+    {
+      // 供应商名称（唯一标识）
+      "name": "siliconflow",
+      // 上游接口地址
+      "api_base_url": "https://api.siliconflow.cn/v1/chat/completions",
+      // 密钥可使用环境变量占位
+      "api_key": "$SILICONFLOW_API_KEY",
+      // 可用模型列表
+      "models": ["zai/Pro/zai-org/GLM-5"]
+    }
+  ],
+  // 路由映射规则
+  "Router": {
+    // 默认路由模型（CC 未触发特殊场景时使用）
+    "default": "dashscope,qwen3.5-plus",
+    // 后台任务（haiku 触发）映射模型
+    "background": "dashscope,qwen3.5-plus",
+    // 思考模式映射模型
+    "think": "dashscope,qwen3.5-plus",
+    // 长上下文阈值
+    "longContextThreshold": 200000,
+    // 长上下文映射模型
+    "longContext": "dashscope,qwen3.5-plus",
+    // 网络搜索映射模型
+    "webSearch": "dashscope,qwen3.5-plus"
+  }
+}

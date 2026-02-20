@@ -1,0 +1,38 @@
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node.js
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# CCR 日志
+.ccr/logs/
+
+# Claude 日志和临时文件
+# 排除具体的日志目录，但保留 .claude 目录本身
+.claude/debug/
+.claude/telemetry/
+.claude/backups/
+.claude/file-history/
+.claude/tasks/
+.claude/ide/
+.claude/statsig/
+
+# 编辑器配置
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 临时文件
+*.log
+*.tmp
+
+# 大文件
+claude.exe
