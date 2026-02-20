@@ -20,6 +20,7 @@
       "models": ["qwen3.5-plus-2026-02-15", "qwen3.5-plus", "qwen-plus", "qwen-max", "qwen-vl-plus", "qwen2.5-coder-32b-instruct"],
       "transformer": {
         "use": [
+          "cleancache",
           ["reasoning", { 
             "extra_body": { 
               "enable_thinking": true
@@ -48,9 +49,9 @@
     // 思考模式映射模型
     "think": "dashscope,qwen3.5-plus-2026-02-15",
     // 长上下文阈值
-    "longContextThreshold": 200000,
+    "longContextThreshold": 120000,
     // 长上下文映射模型
-    "longContext": "dashscope,qwen3.5-plus-2026-02-15",
+    "longContext": "none",
     // 网络搜索映射模型
     "webSearch": "dashscope,qwen3.5-plus-2026-02-15"
   }
