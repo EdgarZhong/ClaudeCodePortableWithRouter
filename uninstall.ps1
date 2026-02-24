@@ -16,13 +16,19 @@ $UserDataLink = Join-Path $env:USERPROFILE ".claude"
 
 # 1. Remove Entry Points
 Write-Host "Removing entry points..."
-$FilesToRemove = @("claude.cmd", "ccr.cmd", "cc.cmd")
+$FilesToRemove = @("claude.cmd", "ccr.cmd", "cc.cmd", "claude.exe")
 foreach ($file in $FilesToRemove) {
     $path = Join-Path $UserLocalBin $file
     if (Test-Path $path) {
         Remove-Item -Path $path -Force
         Write-Host "Removed: $path"
     }
+}
+
+# Remove old backups of claude.exe
+Get-ChildItem -Path $UserLocalBin -Filter "claude.exe.*" | ForEach-Object {
+    Remove-Item -Path $_.FullName -Force
+    Write-Host "Removed backup: $($_.FullName)"
 }
 
 # 2. Restore .claude Directory
